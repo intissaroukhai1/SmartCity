@@ -1,0 +1,95 @@
+.page-header-card,
+.stat-card,
+.content-card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.08);
+}
+
+.page-header h2 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.page-header p {
+  margin: 0.35rem 0 0;
+  color: #6b7280;
+}
+
+.stat-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.stat-label {
+  display: block;
+  color: #6b7280;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.loading-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-header h4 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stat-line {
+  margin-bottom: 1rem;
+}
+
+.stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.stat-name {
+  font-weight: 600;
+}
+
+.stat-value {
+  font-weight: 700;
+  color: #334155;
+}
+
+.progress-bar-wrap {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.category-bar {
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+}
+
+.zone-bar {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+.empty-state {
+  color: #6b7280;
+  padding: 1rem 0;
+}

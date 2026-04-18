@@ -1,0 +1,339 @@
+<div class="auth-shell">
+  <aside class="panel-left">
+    <div class="panel-noise"></div>
+    <div class="panel-grid"></div>
+
+    <div class="panel-inner">
+      <div class="brand-mark">
+        <div class="brand-logo">
+          <div class="bsq"></div><div class="bsq"></div>
+          <div class="bsq"></div><div class="bsq"></div>
+        </div>
+        <span class="brand-name">SmartCity</span>
+      </div>
+
+      <div class="editorial-block">
+        <div class="editorial-tag">Portail Citoyen</div>
+        <h1 class="editorial-title">
+          Votre ville,<br /><em>connectée.</em>
+        </h1>
+        <p class="editorial-desc">
+          Un accès centralisé à vos signalements, votre espace personnel et les services de votre territoire — sécurisé et disponible partout.
+        </p>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric">
+          <span class="metric-value">12k+</span>
+          <span class="metric-label">Citoyens actifs</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">98%</span>
+          <span class="metric-label">Taux de réponse</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">24h</span>
+          <span class="metric-label">Délai moyen</span>
+        </div>
+      </div>
+
+      <div class="city-image-card">
+        <img src="assets/images/city.png" alt="Smart City" class="city-image" />
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h4>Suivi en temps réel</h4>
+            <p>Visualisez l'état de vos signalements en direct sur une carte interactive.</p>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div>
+            <h4>Accès sécurisé</h4>
+            <p>Authentification robuste pour citoyens, agents et administrateurs.</p>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>Interface intelligente</h4>
+            <p>Rapide, fluide et responsive sur tous vos appareils.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-deco" aria-hidden="true">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" fill="none">
+        <ellipse cx="400" cy="400" rx="300" ry="280" stroke="#4F8AFF" stroke-opacity="0.1" stroke-width="1"></ellipse>
+        <ellipse cx="400" cy="400" rx="220" ry="200" stroke="#00D4FF" stroke-opacity="0.07" stroke-width="1"></ellipse>
+        <ellipse cx="400" cy="400" rx="140" ry="120" stroke="#4F8AFF" stroke-opacity="0.06" stroke-width="1"></ellipse>
+      </svg>
+    </div>
+  </aside>
+
+  <main class="panel-right">
+    <div class="form-card">
+      <nav class="tab-rail" role="tablist">
+        <button
+          role="tab"
+          [attr.aria-selected]="activeTab === 'login'"
+          [class.active]="activeTab === 'login'"
+          (click)="switchTab('login')"
+          class="tab-pill">
+          Connexion
+        </button>
+        <button
+          role="tab"
+          [attr.aria-selected]="activeTab === 'register'"
+          [class.active]="activeTab === 'register'"
+          (click)="switchTab('register')"
+          class="tab-pill">
+          Inscription
+        </button>
+        <div class="tab-ink" [class.right]="activeTab === 'register'"></div>
+      </nav>
+
+      <div *ngIf="errorMessage" class="alert alert-error" @fadeIn>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="successMessage" class="alert alert-success" @fadeIn>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        {{ successMessage }}
+      </div>
+
+      <form *ngIf="activeTab === 'login'" (ngSubmit)="login()" class="form-body" [@slideIn] novalidate>
+        <header class="form-header">
+          <h2>Bon retour 👋</h2>
+          <p>Accédez à votre espace personnel</p>
+        </header>
+
+        <div class="field-wrap"
+          [class.field-error]="loginErrors['email'] && loginTouched['email']"
+          [class.field-ok]="!loginErrors['email'] && loginTouched['email'] && loginData.email">
+          <input
+            type="email"
+            id="loginEmail"
+            [(ngModel)]="loginData.email"
+            (blur)="onLoginFieldBlur('email')"
+            name="loginEmail"
+            placeholder=" "
+            required
+            autocomplete="email" />
+          <label for="loginEmail">Adresse e-mail</label>
+          <div class="field-line"></div>
+          <span class="field-status">
+            <svg *ngIf="!loginErrors['email'] && loginTouched['email'] && loginData.email" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <svg *ngIf="loginErrors['email'] && loginTouched['email']" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </span>
+          <p *ngIf="loginErrors['email'] && loginTouched['email']" class="field-msg">{{ loginErrors['email'] }}</p>
+        </div>
+
+        <div class="field-wrap"
+          [class.field-error]="loginErrors['motDePasse'] && loginTouched['motDePasse']"
+          [class.field-ok]="!loginErrors['motDePasse'] && loginTouched['motDePasse'] && loginData.motDePasse">
+          <input
+            type="password"
+            id="loginPwd"
+            [(ngModel)]="loginData.motDePasse"
+            (blur)="onLoginFieldBlur('motDePasse')"
+            name="loginPassword"
+            placeholder=" "
+            required
+            autocomplete="current-password" />
+          <label for="loginPwd">Mot de passe</label>
+          <div class="field-line"></div>
+          <span class="field-status">
+            <svg *ngIf="!loginErrors['motDePasse'] && loginTouched['motDePasse'] && loginData.motDePasse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <svg *ngIf="loginErrors['motDePasse'] && loginTouched['motDePasse']" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </span>
+          <p *ngIf="loginErrors['motDePasse'] && loginTouched['motDePasse']" class="field-msg">{{ loginErrors['motDePasse'] }}</p>
+        </div>
+
+        <button type="submit" class="cta-btn" [disabled]="hasLoginErrors || !loginData.email || !loginData.motDePasse">
+          <span>Se connecter</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <form *ngIf="activeTab === 'register'" (ngSubmit)="register()" class="form-body" [@slideIn] novalidate>
+        <header class="form-header">
+          <h2>Créer un compte</h2>
+          <p>Rejoignez votre communauté en quelques secondes</p>
+        </header>
+
+        <div class="field-wrap"
+          [class.field-error]="registerErrors['nom'] && registerTouched['nom']"
+          [class.field-ok]="!registerErrors['nom'] && registerTouched['nom'] && registerData.nom">
+          <input
+            type="text"
+            id="regNom"
+            [(ngModel)]="registerData.nom"
+            (blur)="onRegisterFieldBlur('nom')"
+            name="registerNom"
+            placeholder=" "
+            required
+            autocomplete="name" />
+          <label for="regNom">Nom complet</label>
+          <div class="field-line"></div>
+          <span class="field-status">
+            <svg *ngIf="!registerErrors['nom'] && registerTouched['nom'] && registerData.nom" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <svg *ngIf="registerErrors['nom'] && registerTouched['nom']" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </span>
+          <p *ngIf="registerErrors['nom'] && registerTouched['nom']" class="field-msg">{{ registerErrors['nom'] }}</p>
+        </div>
+
+        <div class="field-wrap"
+          [class.field-error]="registerErrors['email'] && registerTouched['email']"
+          [class.field-ok]="!registerErrors['email'] && registerTouched['email'] && registerData.email">
+          <input
+            type="email"
+            id="regEmail"
+            [(ngModel)]="registerData.email"
+            (blur)="onRegisterFieldBlur('email')"
+            name="registerEmail"
+            placeholder=" "
+            required
+            autocomplete="email" />
+          <label for="regEmail">Adresse e-mail</label>
+          <div class="field-line"></div>
+          <span class="field-status">
+            <svg *ngIf="!registerErrors['email'] && registerTouched['email'] && registerData.email" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <svg *ngIf="registerErrors['email'] && registerTouched['email']" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </span>
+          <p *ngIf="registerErrors['email'] && registerTouched['email']" class="field-msg">{{ registerErrors['email'] }}</p>
+        </div>
+
+        <div class="field-wrap"
+          [class.field-error]="registerErrors['motDePasse'] && registerTouched['motDePasse']"
+          [class.field-ok]="!registerErrors['motDePasse'] && registerTouched['motDePasse'] && registerData.motDePasse">
+          <input
+            type="password"
+            id="regPwd"
+            [(ngModel)]="registerData.motDePasse"
+            (blur)="onRegisterFieldBlur('motDePasse')"
+            name="registerPassword"
+            placeholder=" "
+            required
+            autocomplete="new-password" />
+          <label for="regPwd">Mot de passe</label>
+          <div class="field-line"></div>
+          <span class="field-status">
+            <svg *ngIf="!registerErrors['motDePasse'] && registerTouched['motDePasse'] && registerData.motDePasse" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <svg *ngIf="registerErrors['motDePasse'] && registerTouched['motDePasse']" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </span>
+          <p *ngIf="registerErrors['motDePasse'] && registerTouched['motDePasse']" class="field-msg">{{ registerErrors['motDePasse'] }}</p>
+
+          <div *ngIf="registerData.motDePasse" class="strength-track">
+            <div class="strength-segments">
+              <div class="seg" [class.active]="true"
+                [class.weak]="getPasswordStrength(registerData.motDePasse) === 'weak'"
+                [class.medium]="getPasswordStrength(registerData.motDePasse) === 'medium'"
+                [class.strong]="getPasswordStrength(registerData.motDePasse) === 'strong'"></div>
+              <div class="seg"
+                [class.active]="getPasswordStrength(registerData.motDePasse) === 'medium' || getPasswordStrength(registerData.motDePasse) === 'strong'"
+                [class.medium]="getPasswordStrength(registerData.motDePasse) === 'medium'"
+                [class.strong]="getPasswordStrength(registerData.motDePasse) === 'strong'"></div>
+              <div class="seg"
+                [class.active]="getPasswordStrength(registerData.motDePasse) === 'strong'"
+                [class.strong]="getPasswordStrength(registerData.motDePasse) === 'strong'"></div>
+            </div>
+            <span class="strength-word" [class]="'sw-' + getPasswordStrength(registerData.motDePasse)">
+              {{ getPasswordStrength(registerData.motDePasse) === 'weak' ? 'Faible' : getPasswordStrength(registerData.motDePasse) === 'medium' ? 'Moyen' : 'Fort' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="role-picker">
+          <label class="role-label">Vous êtes</label>
+          <div class="role-options">
+            <label class="role-opt" [class.chosen]="registerData.role === 'Citizen'">
+              <input type="radio" [(ngModel)]="registerData.role" name="role" value="Citizen" />
+              <span class="role-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <span>Citoyen</span>
+            </label>
+
+            <label class="role-opt" [class.chosen]="registerData.role === 'Agent'">
+              <input type="radio" [(ngModel)]="registerData.role" name="role" value="Agent" />
+              <span class="role-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                  <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                </svg>
+              </span>
+              <span>Agent</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="cta-btn" [disabled]="hasRegisterErrors || !registerData.nom || !registerData.email || !registerData.motDePasse">
+          <span>Créer mon compte</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </main>
+</div>

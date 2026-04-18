@@ -1,0 +1,67 @@
+<c-row class="g-4">
+  <c-col xs="12">
+    <c-card class="shadow-sm border-0">
+      <c-card-body>
+        <h2 class="mb-2">Administrateur</h2>
+        <p class="text-body-secondary mb-0">
+          Espace central de gestion Smart City.
+        </p>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="6" xl="3">
+    <c-card class="dashboard-card h-100">
+      <c-card-body>
+        <h5>Gestion utilisateurs</h5>
+        <ul>
+          <li>Ajouter utilisateur</li>
+          <li>Modifier utilisateur</li>
+          <li>Supprimer utilisateur</li>
+          <li>Gérer rôles</li>
+        </ul>
+        <a routerLink="/admin/users" class="dashboard-link">Ouvrir</a>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="6" xl="3">
+    <c-card class="dashboard-card h-100">
+      <c-card-body>
+        <h5>Gestion catégories</h5>
+        <ul>
+          <li>Ajouter catégorie</li>
+          <li>Modifier catégorie</li>
+          <li>Supprimer catégorie</li>
+        </ul>
+        <a routerLink="/admin/categories" class="dashboard-link">Ouvrir</a>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="6" xl="3">
+    <c-card class="dashboard-card h-100">
+      <c-card-body>
+        <h5>Statistiques</h5>
+        <ul>
+          <li>Nombre de signalements</li>
+          <li>Signalements par catégorie</li>
+          <li>Signalements par zone</li>
+        </ul>
+        <a routerLink="/admin/stats" class="dashboard-link">Ouvrir</a>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="6" xl="3">
+    <c-card class="dashboard-card h-100">
+      <c-card-body>
+        <h5>Supervision</h5>
+        <ul>
+          <li>Voir tous les signalements sur carte</li>
+        </ul>
+        <a routerLink="/admin/supervision" class="dashboard-link">Ouvrir</a>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

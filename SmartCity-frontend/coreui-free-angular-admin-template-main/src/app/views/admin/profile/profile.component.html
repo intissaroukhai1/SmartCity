@@ -1,0 +1,90 @@
+<c-row class="g-4">
+  <c-col xs="12">
+    <c-card class="page-header-card">
+      <c-card-body>
+        <h2>Mon profil</h2>
+        <p>Consulter vos coordonnées et gérer votre photo.</p>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col xs="12" *ngIf="errorMessage()">
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  </c-col>
+
+  <c-col xs="12" *ngIf="successMessage()">
+    <div class="alert alert-success">
+      {{ successMessage() }}
+    </div>
+  </c-col>
+
+  <c-col xs="12" *ngIf="loading()">
+    <div class="loading-box">
+      <c-spinner size="sm"></c-spinner>
+      <span>Chargement du profil...</span>
+    </div>
+  </c-col>
+
+  <c-col xs="12" lg="4" *ngIf="!loading()">
+    <c-card class="profile-card">
+      <c-card-body class="profile-left">
+        <img
+          [src]="getFullPhotoUrl()"
+          alt="Photo profil"
+          class="profile-avatar"
+          (error)="onImageError($event)"
+        />
+
+        <h4>{{ profile().nom }}</h4>
+        <p>{{ profile().role }}</p>
+
+        <input
+          #fileInput
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp"
+          hidden
+          (change)="onFileSelected($event)"
+        />
+
+        <button cButton color="primary" type="button" (click)="fileInput.click()" [disabled]="uploading()">
+          {{ uploading() ? 'Upload...' : 'Changer photo' }}
+        </button>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col xs="12" lg="8" *ngIf="!loading()">
+    <c-card class="profile-card">
+      <c-card-body>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>ID</label>
+            <div>{{ profile().id }}</div>
+          </div>
+
+          <div class="info-item">
+            <label>Nom</label>
+            <div>{{ profile().nom }}</div>
+          </div>
+
+          <div class="info-item">
+            <label>Email</label>
+            <div>{{ profile().email }}</div>
+          </div>
+
+          <div class="info-item">
+            <label>Rôle</label>
+            <div>{{ profile().role }}</div>
+          </div>
+
+          <div class="info-item">
+            <label>Date de création</label>
+            <div>{{ profile().createdAt | date:'dd/MM/yyyy HH:mm' }}</div>
+          </div>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

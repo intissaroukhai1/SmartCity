@@ -1,0 +1,108 @@
+<c-row class="g-4">
+  <c-col xs="12">
+    <c-card class="page-header-card">
+      <c-card-body>
+        <div class="page-header">
+          <div>
+            <h2>Statistiques</h2>
+            <p>Vue globale des signalements par catégorie et par zone.</p>
+          </div>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="4">
+    <c-card class="stat-card">
+      <c-card-body>
+        <span class="stat-label">Nombre total de signalements</span>
+        <h3>{{ stats().totalSignalements }}</h3>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="4">
+    <c-card class="stat-card">
+      <c-card-body>
+        <span class="stat-label">Catégorie dominante</span>
+        <h3>{{ topCategorie() }}</h3>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="4">
+    <c-card class="stat-card">
+      <c-card-body>
+        <span class="stat-label">Zone dominante</span>
+        <h3>{{ topZone() }}</h3>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col xs="12" *ngIf="errorMessage()">
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  </c-col>
+
+  <c-col xs="12" *ngIf="loading()">
+    <div class="loading-box">
+      <c-spinner size="sm"></c-spinner>
+      <span>Chargement des statistiques...</span>
+    </div>
+  </c-col>
+
+  <c-col xs="12" lg="6" *ngIf="!loading()">
+    <c-card class="content-card">
+      <c-card-body>
+        <div class="section-header">
+          <h4>Signalements par catégorie</h4>
+        </div>
+
+        <div *ngIf="stats().parCategorie.length === 0" class="empty-state">
+          Aucune donnée disponible.
+        </div>
+
+        <div *ngFor="let item of stats().parCategorie" class="stat-line">
+          <div class="stat-top">
+            <span class="stat-name">{{ item.nom }}</span>
+            <span class="stat-value">{{ item.total }}</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div
+              class="progress-bar-inner category-bar"
+              [style.width.%]="getPercent(item.total, stats().totalSignalements)"
+            ></div>
+          </div>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col xs="12" lg="6" *ngIf="!loading()">
+    <c-card class="content-card">
+      <c-card-body>
+        <div class="section-header">
+          <h4>Signalements par zone</h4>
+        </div>
+
+        <div *ngIf="stats().parZone.length === 0" class="empty-state">
+          Aucune donnée disponible.
+        </div>
+
+        <div *ngFor="let item of stats().parZone" class="stat-line">
+          <div class="stat-top">
+            <span class="stat-name">{{ item.nom }}</span>
+            <span class="stat-value">{{ item.total }}</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div
+              class="progress-bar-inner zone-bar"
+              [style.width.%]="getPercent(item.total, stats().totalSignalements)"
+            ></div>
+          </div>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

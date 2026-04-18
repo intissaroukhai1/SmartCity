@@ -1,0 +1,153 @@
+<h2>Gestion catégories</h2><c-row class="g-4">
+  <c-col xs="12">
+    <c-card class="page-header-card">
+      <c-card-body>
+        <div class="page-header">
+          <div>
+            <h2>Gestion catégories</h2>
+            <p>Créer, modifier et supprimer les catégories de signalements.</p>
+          </div>
+
+          <button cButton color="primary" class="add-btn" (click)="openCreatePanel()">
+            + Ajouter catégorie
+          </button>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col md="6" xl="3">
+    <c-card class="stat-card">
+      <c-card-body>
+        <span class="stat-label">Total catégories</span>
+        <h3>{{ totalCategories() }}</h3>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col xs="12" xl="8">
+    <c-card class="content-card">
+      <c-card-body>
+        <div class="toolbar">
+          <div class="search-box">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Rechercher par nom ou description..."
+              [value]="searchTerm()"
+              (input)="setSearchTerm($any($event.target).value)"
+            />
+          </div>
+        </div>
+
+        <div *ngIf="errorMessage()" class="alert alert-danger mt-3">
+          {{ errorMessage() }}
+        </div>
+
+        <div *ngIf="successMessage()" class="alert alert-success mt-3">
+          {{ successMessage() }}
+        </div>
+
+        <div *ngIf="loading()" class="loading-box">
+          <c-spinner size="sm"></c-spinner>
+          <span>Chargement des catégories...</span>
+        </div>
+
+        <div *ngIf="!loading()" class="table-responsive mt-3">
+          <table cTable hover responsive striped class="modern-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Date création</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let category of filteredCategories()">
+                <td>#{{ category.id }}</td>
+                <td><div class="category-name">{{ category.nom }}</div></td>
+                <td>{{ category.description || '-' }}</td>
+                <td>{{ category.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+                <td class="text-end actions-cell">
+                  <button cButton color="info" size="sm" class="me-2" (click)="openEditPanel(category)">
+                    Modifier
+                  </button>
+                  <button
+                    cButton
+                    color="danger"
+                    size="sm"
+                    [disabled]="deletingId() === category.id"
+                    (click)="deleteCategory(category)"
+                  >
+                    {{ deletingId() === category.id ? 'Suppression...' : 'Supprimer' }}
+                  </button>
+                </td>
+              </tr>
+
+              <tr *ngIf="filteredCategories().length === 0">
+                <td colspan="5" class="empty-state">
+                  Aucune catégorie trouvée.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+
+  <c-col xs="12" xl="4">
+    <c-card class="content-card form-panel" *ngIf="showFormPanel()">
+      <c-card-body>
+        <div class="panel-header">
+          <h4>{{ isEditMode() ? 'Modifier catégorie' : 'Ajouter catégorie' }}</h4>
+          <button cButton color="light" size="sm" (click)="closePanel()">Fermer</button>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="saveCategory()" class="category-form">
+          <div class="mb-3">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" formControlName="nom" />
+            <div class="field-error" *ngIf="f.nom.touched && f.nom.invalid">
+              Nom obligatoire, minimum 2 caractères.
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" rows="4" formControlName="description"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button cButton color="light" type="button" (click)="closePanel()">Annuler</button>
+            <button cButton color="primary" type="submit" [disabled]="saving()">
+              {{ saving() ? 'Enregistrement...' : (isEditMode() ? 'Mettre à jour' : 'Créer') }}
+            </button>
+          </div>
+        </form>
+      </c-card-body>
+    </c-card>
+
+    <c-card class="content-card form-panel empty-panel" *ngIf="!showFormPanel()">
+      <c-card-body>
+        <h4>Actions rapides</h4>
+        <p>Sélectionne une action pour commencer.</p>
+
+        <button cButton color="primary" class="w-100 mb-3" (click)="openCreatePanel()">
+          + Nouvelle catégorie
+        </button>
+
+        <div class="hint-box">
+          <strong>Fonctionnalités disponibles</strong>
+          <ul>
+            <li>Créer une catégorie</li>
+            <li>Modifier nom et description</li>
+            <li>Supprimer une catégorie</li>
+          </ul>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
